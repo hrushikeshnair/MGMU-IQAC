@@ -1,0 +1,312 @@
+/* Brown-themed site styles */
+:root{
+    --brown-900: #05326a; /* deep navy */
+    --brown-800: #0b3a5c; /* mid navy */
+    --brown-700: #2563eb; /* primary blue */
+    --brown-500: #e6f0ff; /* pale blue */
+    --accent: #cfe3ff; /* light accent */
+    --muted: #f3f8ff; /* very light blue / near white */
+}
+
+*{box-sizing:border-box}
+html, body {
+    height: 100%;
+}
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url('/static/images/Background.jpeg');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: var(--muted);
+    color: var(--brown-900);
+    margin:0;
+}
+
+.container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header-inner, .container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.site-header{
+    position: relative;
+    background: rgba(255,255,255,0.92);
+    color: var(--brown-900);
+    padding: 12px 0;
+    padding-left: 110px;
+    box-shadow: 0 6px 18px rgba(22,28,34,0.06);
+    z-index:40;
+}
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+/* Logo sizing + subtle entrance and hover animation */
+.logo{ width:64px; height:64px; display:inline-block; vertical-align:middle; animation: logo-entrance .6s ease both; }
+.logo.logo-object{ overflow:visible; transition: transform .45s cubic-bezier(.2,.9,.2,1); }
+.logo.logo-object:hover{ transform: scale(1.06) rotate(-2deg); }
+
+.header-left{
+    position:absolute;
+    left:12px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    z-index:10;
+}
+
+.site-title{ font-weight:700; font-size:1.15rem; margin-left:8px; color:var(--brown-900) }
+
+@keyframes logo-entrance { from { opacity:0; transform: translateY(-6px); } to { opacity:1; transform: none; } }
+
+.site-nav{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    gap:10px;
+    align-items:center;
+    z-index:20;
+}
+.site-nav a{
+    color: var(--brown-900);
+    text-decoration:none;
+    margin-left:0;
+    font-weight:700;
+    font-size:1.05rem;
+    padding:8px 10px;
+    border-radius:6px;
+}
+.site-nav a:hover{ text-decoration:underline }
+
+.main-content{
+    padding: 40px 0;
+}
+
+.hero{
+    background: linear-gradient(180deg, rgba(139,94,60,0.06), rgba(139,94,60,0.03));
+    border-left: 6px solid var(--brown-700);
+    padding: 24px;
+    border-radius:8px;
+}
+
+/* Hero banner (large top section with background image) */
+.hero-banner{ position:relative; padding:0; margin:0 0 28px 0 }
+.hero-banner .hero-overlay{
+    background-image: linear-gradient(180deg, rgba(2,36,84,0.45), rgba(2,36,84,0.28));
+    background-size: cover;
+    background-position: center center;
+    padding: 72px 0;
+    border-radius: 10px;
+}
+.hero-inner{ display:flex; gap:28px; align-items:flex-start; justify-content:space-between }
+.hero-left{ flex:1; color:#fff; max-width:760px }
+.hero-left h1{ font-size:3rem; margin-bottom:12px; color:#fff; line-height:1.02; font-weight:800 }
+.hero-left .lead{ color:rgba(255,255,255,0.95); margin-top:8px; font-size:1.05rem }
+.hero-buttons{ margin-top:18px; display:flex; gap:12px }
+.btn{ display:inline-block; padding:12px 18px; border-radius:8px; text-decoration:none; font-weight:700 }
+.btn-primary{ background: var(--brown-700); color:#fff; box-shadow: 0 12px 34px rgba(10,35,90,0.22); border: none }
+.btn-outline{ background: rgba(255,255,255,0.06); color: #fff; border:1px solid rgba(255,255,255,0.14) }
+
+.hero-cards{ width:380px; display:flex; flex-direction:column; gap:18px; transform: translateY(36px) }
+.card{ 
+    background: rgba(255, 255, 255, 0.85); 
+    backdrop-filter: blur(12px); 
+    padding:20px; 
+    border-radius:14px; 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+    color:var(--brown-900); 
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.card h3{ margin:0 0 6px 0; font-size:1.05rem }
+.card p{ margin:6px 0 10px 0; color:#17324a }
+.card ul{ margin:0; padding-left:18px }
+
+/* Slightly raised objectives card style */
+.objectives-card{ transform: translateY(10px) }
+/* Slight tweak for small screens to avoid overlap */
+@media (max-width:900px){
+    .hero-cards{ transform:none }
+}
+
+@media (max-width:900px){
+    .hero-inner{ flex-direction:column }
+    .hero-cards{ width:100%; }
+    .hero-left h1{ font-size:1.6rem }
+}
+
+h1, h2{ color:var(--brown-900); margin:0 }
+p{ color:#17324a }
+
+/* Form styles */
+.form-box{
+    max-width:420px;
+    background: rgba(255, 255, 255, 0.85);
+    padding:22px;
+    border-radius:8px;
+    box-shadow: 0 6px 18px rgba(59,47,47,0.06);
+}
+label{ display:block; margin-top:12px; font-weight:600 }
+input, select{ width:100%; padding:10px; margin-top:6px; border:1px solid #e7dfda; border-radius:6px }
+button{ padding:10px 14px; border-radius:6px; border:none }
+button[type=submit]{ background:var(--brown-700); color:var(--brown-900); font-weight:700 }
+button.cancel{ background:#ddd }
+
+.captcha{ font-weight:700; background:#efe6db; padding:6px 8px; border-radius:4px }
+.msg{ text-align:center; margin-top:14px; color:var(--brown-700); font-weight:600 }
+
+.site-footer{ padding:18px 0; text-align:center; background: rgba(250, 247, 246, 0.85); color:#6b4b3a; margin-top:30px }
+
+.content-box {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 6px 14px rgba(59,47,47,0.04);
+}
+
+/* small danger button for delete/remove actions */
+button.danger{ background:#b74444; color:#fff; padding:8px 10px; border-radius:6px; border:none; font-weight:700 }
+button.danger:hover{ opacity:0.95 }
+
+@media (max-width:700px){
+    .header-inner{ flex-direction:column; gap:12px }
+    .site-nav{
+        position:static;
+        transform:none;
+        right:auto;
+        top:auto;
+        display:flex;
+        gap:8px;
+    }
+    .site-nav a{ font-size:0.95rem; padding:6px 8px }
+    .form-box{ width:100% }
+    /* Reduce logo on narrow screens */
+    .logo{ width:64px; height:64px; }
+}
+
+/* Dashboard Improvements */
+details {
+    transition: all 0.3s ease;
+}
+
+details:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+details[open] summary {
+    border-radius: 6px 6px 0 0;
+}
+
+summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::marker {
+    display: none;
+}
+
+summary::before {
+    content: "▶";
+    display: inline-block;
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+}
+
+details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+}
+
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.form-field {
+    margin-bottom: 15px;
+}
+
+.form-field label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-field textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+
+.submit-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.quick-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.quick-actions a {
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.quick-actions a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
