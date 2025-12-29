@@ -105,6 +105,127 @@ def save_book_chapters():
     with open('book_chapters.json', 'w') as f:
         json.dump(app.config['BOOK_CHAPTERS'], f)
 
+def load_patents():
+    try:
+        with open('patents.json', 'r') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+def save_patents():
+    with open('patents.json', 'w') as f:
+        json.dump(app.config['PATENTS'], f)
+
+def load_conference_organized():
+    try:
+        with open('conference_organized.json', 'r') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+def save_conference_organized():
+    with open('conference_organized.json', 'w') as f:
+        json.dump(app.config['CONFERENCE_ORGANIZED'], f)
+
+def load_conference_attended():
+    try:
+        with open('conference_attended.json', 'r') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+def save_conference_attended():
+    with open('conference_attended.json', 'w') as f:
+        json.dump(app.config['CONFERENCE_ATTENDED'], f)
+
+def load_research_project_details():
+    try:
+        with open('research_project_details.json', 'r') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+def save_research_project_details():
+    with open('research_project_details.json', 'w') as f:
+        json.dump(app.config['RESEARCH_PROJECT_DETAILS'], f)
+
+def load_consultancy_project_details():
+    try:
+        with open('consultancy_project_details.json', 'r') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+def save_consultancy_project_details():
+    with open('consultancy_project_details.json', 'w') as f:
+        json.dump(app.config['CONSULTANCY_PROJECT_DETAILS'], f)
+
+def load_fdp_organized():
+    try:
+        with open('fdp_organized.json', 'r') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+def save_fdp_organized():
+    with open('fdp_organized.json', 'w') as f:
+        json.dump(app.config['FDP_ORGANIZED'], f)
+
+def load_fdp_attended():
+    try:
+        with open('fdp_attended.json', 'r') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+def save_fdp_attended():
+    with open('fdp_attended.json', 'w') as f:
+        json.dump(app.config['FDP_ATTENDED'], f)
+
+def load_edp_mdp_details():
+    try:
+        with open('edp_mdp_details.json', 'r') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+def save_edp_mdp_details():
+    with open('edp_mdp_details.json', 'w') as f:
+        json.dump(app.config['EDP_MDP_DETAILS'], f)
+
+def load_invited_speaker_details():
+    try:
+        with open('invited_speaker_details.json', 'r') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+def save_invited_speaker_details():
+    with open('invited_speaker_details.json', 'w') as f:
+        json.dump(app.config['INVITED_SPEAKER_DETAILS'], f)
+
+def load_awards_recognition():
+    try:
+        with open('awards_recognition.json', 'r') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+def save_awards_recognition():
+    with open('awards_recognition.json', 'w') as f:
+        json.dump(app.config['AWARDS_RECOGNITION'], f)
+
+def load_student_awards_recognition():
+    try:
+        with open('student_awards_recognition.json', 'r') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+def save_student_awards_recognition():
+    with open('student_awards_recognition.json', 'w') as f:
+        json.dump(app.config['STUDENT_AWARDS_RECOGNITION'], f)
+
 # load at startup
 app.config['INSTITUTES'] = load_institutes()
 app.config['FACULTY_DETAILS'] = load_faculty_details()
@@ -115,6 +236,17 @@ app.config['RESEARCH_PAPERS'] = load_research_papers()
 app.config['CONFERENCE_PAPERS'] = load_conference_papers()
 app.config['BOOK_PUBLICATIONS'] = load_book_publications()
 app.config['BOOK_CHAPTERS'] = load_book_chapters()
+app.config['PATENTS'] = load_patents()
+app.config['CONFERENCE_ORGANIZED'] = load_conference_organized()
+app.config['CONFERENCE_ATTENDED'] = load_conference_attended()
+app.config['RESEARCH_PROJECT_DETAILS'] = load_research_project_details()
+app.config['CONSULTANCY_PROJECT_DETAILS'] = load_consultancy_project_details()
+app.config['FDP_ORGANIZED'] = load_fdp_organized()
+app.config['FDP_ATTENDED'] = load_fdp_attended()
+app.config['EDP_MDP_DETAILS'] = load_edp_mdp_details()
+app.config['INVITED_SPEAKER_DETAILS'] = load_invited_speaker_details()
+app.config['AWARDS_RECOGNITION'] = load_awards_recognition()
+app.config['STUDENT_AWARDS_RECOGNITION'] = load_student_awards_recognition()
 
 
 # Default credentials for roles (development only - replace with secure store)
@@ -228,7 +360,7 @@ def dashboard():
     # Allow access to any logged-in role or admin
     if not (session.get('is_admin') or session.get('role')):
         return redirect(url_for('login'))
-    return render_template('dashboard.html', role=session.get('role'), institutes=app.config['INSTITUTES'])
+    return render_template('dashboard.html', role=session.get('role'), institutes=app.config['INSTITUTES'], patents=app.config['PATENTS'], conference_organized=app.config['CONFERENCE_ORGANIZED'], conference_attended=app.config['CONFERENCE_ATTENDED'], research_project_details=app.config['RESEARCH_PROJECT_DETAILS'], consultancy_project_details=app.config['CONSULTANCY_PROJECT_DETAILS'], fdp_organized=app.config['FDP_ORGANIZED'], fdp_attended=app.config['FDP_ATTENDED'], edp_mdp_details=app.config['EDP_MDP_DETAILS'], invited_speaker_details=app.config['INVITED_SPEAKER_DETAILS'], awards_recognition=app.config['AWARDS_RECOGNITION'], student_awards_recognition=app.config['STUDENT_AWARDS_RECOGNITION'])
 
 @app.route('/faculty_details', methods=['GET', 'POST'])
 def faculty_details():
@@ -588,6 +720,325 @@ def submit_book_chapter():
         app.config['BOOK_CHAPTERS'] = []
     app.config['BOOK_CHAPTERS'].append(entry)
     save_book_chapters()
+    return redirect(url_for('dashboard'))
+
+@app.route('/submit_patent', methods=['POST'])
+def submit_patent():
+    if session.get('role') != 'faculty':
+        return redirect(url_for('login'))
+    faculty_name = request.form.get('faculty_name')
+    patentee_position = request.form.get('patentee_position')
+    patent_title = request.form.get('patent_title')
+    design_utility = request.form.get('design_utility')
+    published_granted = request.form.get('published_granted')
+    publication_grant_date = request.form.get('publication_grant_date')
+    certificate_link = request.form.get('certificate_link')
+    entry = {
+        'faculty_name': faculty_name,
+        'patentee_position': patentee_position,
+        'patent_title': patent_title,
+        'design_utility': design_utility,
+        'published_granted': published_granted,
+        'publication_grant_date': publication_grant_date,
+        'certificate_link': certificate_link,
+        'submitted_at': datetime.now().isoformat()
+    }
+    if not isinstance(app.config.get('PATENTS'), list):
+        app.config['PATENTS'] = []
+    app.config['PATENTS'].append(entry)
+    save_patents()
+    return redirect(url_for('dashboard'))
+
+@app.route('/submit_conference_organized', methods=['POST'])
+def submit_conference_organized():
+    if session.get('role') != 'faculty':
+        return redirect(url_for('login'))
+    conference_name = request.form.get('conference_name')
+    conference_date = request.form.get('conference_date')
+    venue = request.form.get('venue')
+    objectives = request.form.get('objectives')
+    speaker_details = request.form.get('speaker_details')
+    outcomes = request.form.get('outcomes')
+    papers_presented = request.form.get('papers_presented')
+    participants = request.form.get('participants')
+    document_link = request.form.get('document_link')
+    entry = {
+        'conference_name': conference_name,
+        'conference_date': conference_date,
+        'venue': venue,
+        'objectives': objectives,
+        'speaker_details': speaker_details,
+        'outcomes': outcomes,
+        'papers_presented': papers_presented,
+        'participants': participants,
+        'document_link': document_link,
+        'submitted_at': datetime.now().isoformat()
+    }
+    if not isinstance(app.config.get('CONFERENCE_ORGANIZED'), list):
+        app.config['CONFERENCE_ORGANIZED'] = []
+    app.config['CONFERENCE_ORGANIZED'].append(entry)
+    save_conference_organized()
+    return redirect(url_for('dashboard'))
+
+@app.route('/submit_conference_attended', methods=['POST'])
+def submit_conference_attended():
+    if session.get('role') != 'faculty':
+        return redirect(url_for('login'))
+    faculty_member = request.form.get('faculty_member')
+    conference_name = request.form.get('conference_name')
+    conference_date = request.form.get('conference_date')
+    venue = request.form.get('venue')
+    objectives = request.form.get('objectives')
+    outcomes = request.form.get('outcomes')
+    conference_type = request.form.get('conference_type')
+    document_link = request.form.get('document_link')
+    entry = {
+        'faculty_member': faculty_member,
+        'conference_name': conference_name,
+        'conference_date': conference_date,
+        'venue': venue,
+        'objectives': objectives,
+        'outcomes': outcomes,
+        'conference_type': conference_type,
+        'document_link': document_link,
+        'submitted_at': datetime.now().isoformat()
+    }
+    if not isinstance(app.config.get('CONFERENCE_ATTENDED'), list):
+        app.config['CONFERENCE_ATTENDED'] = []
+    app.config['CONFERENCE_ATTENDED'].append(entry)
+    save_conference_attended()
+    return redirect(url_for('dashboard'))
+
+@app.route('/submit_research_project_details', methods=['POST'])
+def submit_research_project_details():
+    if session.get('role') != 'faculty':
+        return redirect(url_for('login'))
+    project_title = request.form.get('project_title')
+    pi_co_pi = request.form.get('pi_co_pi')
+    funding_agency = request.form.get('funding_agency')
+    sanctioned_amount = request.form.get('sanctioned_amount')
+    duration = request.form.get('duration')
+    implementation_details = request.form.get('implementation_details')
+    document_link = request.form.get('document_link')
+    entry = {
+        'project_title': project_title,
+        'pi_co_pi': pi_co_pi,
+        'funding_agency': funding_agency,
+        'sanctioned_amount': sanctioned_amount,
+        'duration': duration,
+        'implementation_details': implementation_details,
+        'document_link': document_link,
+        'submitted_at': datetime.now().isoformat()
+    }
+    if not isinstance(app.config.get('RESEARCH_PROJECT_DETAILS'), list):
+        app.config['RESEARCH_PROJECT_DETAILS'] = []
+    app.config['RESEARCH_PROJECT_DETAILS'].append(entry)
+    save_research_project_details()
+    return redirect(url_for('dashboard'))
+
+@app.route('/submit_consultancy_project_details', methods=['POST'])
+def submit_consultancy_project_details():
+    if session.get('role') != 'faculty':
+        return redirect(url_for('login'))
+    faculty_members = request.form.get('faculty_members')
+    project_name = request.form.get('project_name')
+    consultancy_nature = request.form.get('consultancy_nature')
+    status = request.form.get('status')
+    revenue_generated = request.form.get('revenue_generated')
+    duration_from = request.form.get('duration_from')
+    duration_to = request.form.get('duration_to')
+    document_link = request.form.get('document_link')
+    entry = {
+        'faculty_members': faculty_members,
+        'project_name': project_name,
+        'consultancy_nature': consultancy_nature,
+        'status': status,
+        'revenue_generated': revenue_generated,
+        'duration_from': duration_from,
+        'duration_to': duration_to,
+        'document_link': document_link,
+        'submitted_at': datetime.now().isoformat()
+    }
+    if not isinstance(app.config.get('CONSULTANCY_PROJECT_DETAILS'), list):
+        app.config['CONSULTANCY_PROJECT_DETAILS'] = []
+    app.config['CONSULTANCY_PROJECT_DETAILS'].append(entry)
+    save_consultancy_project_details()
+    return redirect(url_for('dashboard'))
+
+@app.route('/submit_fdp_organized', methods=['POST'])
+def submit_fdp_organized():
+    if session.get('role') != 'faculty':
+        return redirect(url_for('login'))
+    faculty_member = request.form.get('faculty_member')
+    fdp_title = request.form.get('fdp_title')
+    duration_from = request.form.get('duration_from')
+    duration_to = request.form.get('duration_to')
+    objectives = request.form.get('objectives')
+    outcomes = request.form.get('outcomes')
+    participants = request.form.get('participants')
+    venue = request.form.get('venue')
+    funding_source = request.form.get('funding_source')
+    agency_name = request.form.get('agency_name')
+    document_link = request.form.get('document_link')
+    entry = {
+        'faculty_member': faculty_member,
+        'fdp_title': fdp_title,
+        'duration_from': duration_from,
+        'duration_to': duration_to,
+        'objectives': objectives,
+        'outcomes': outcomes,
+        'participants': participants,
+        'venue': venue,
+        'funding_source': funding_source,
+        'agency_name': agency_name,
+        'document_link': document_link,
+        'submitted_at': datetime.now().isoformat()
+    }
+    if not isinstance(app.config.get('FDP_ORGANIZED'), list):
+        app.config['FDP_ORGANIZED'] = []
+    app.config['FDP_ORGANIZED'].append(entry)
+    save_fdp_organized()
+    return redirect(url_for('dashboard'))
+
+@app.route('/submit_fdp_attended', methods=['POST'])
+def submit_fdp_attended():
+    if session.get('role') != 'faculty':
+        return redirect(url_for('login'))
+    faculty_members = request.form.get('faculty_members')
+    fdp_title = request.form.get('fdp_title')
+    fdp_date = request.form.get('fdp_date')
+    organizing_body = request.form.get('organizing_body')
+    objectives = request.form.get('objectives')
+    outcome = request.form.get('outcome')
+    venue = request.form.get('venue')
+    document_link = request.form.get('document_link')
+    entry = {
+        'faculty_members': faculty_members,
+        'fdp_title': fdp_title,
+        'fdp_date': fdp_date,
+        'organizing_body': organizing_body,
+        'objectives': objectives,
+        'outcome': outcome,
+        'venue': venue,
+        'document_link': document_link,
+        'submitted_at': datetime.now().isoformat()
+    }
+    if not isinstance(app.config.get('FDP_ATTENDED'), list):
+        app.config['FDP_ATTENDED'] = []
+    app.config['FDP_ATTENDED'].append(entry)
+    save_fdp_attended()
+    return redirect(url_for('dashboard'))
+
+@app.route('/submit_edp_mdp_details', methods=['POST'])
+def submit_edp_mdp_details():
+    if session.get('role') != 'faculty':
+        return redirect(url_for('login'))
+    faculty_members = request.form.get('faculty_members')
+    edp_mdp_title = request.form.get('edp_mdp_title')
+    organized_for = request.form.get('organized_for')
+    edp_mdp_date = request.form.get('edp_mdp_date')
+    venue = request.form.get('venue')
+    objectives = request.form.get('objectives')
+    outcomes = request.form.get('outcomes')
+    revenue_generated = request.form.get('revenue_generated')
+    document_link = request.form.get('document_link')
+    entry = {
+        'faculty_members': faculty_members,
+        'edp_mdp_title': edp_mdp_title,
+        'organized_for': organized_for,
+        'edp_mdp_date': edp_mdp_date,
+        'venue': venue,
+        'objectives': objectives,
+        'outcomes': outcomes,
+        'revenue_generated': revenue_generated,
+        'document_link': document_link,
+        'submitted_at': datetime.now().isoformat()
+    }
+    if not isinstance(app.config.get('EDP_MDP_DETAILS'), list):
+        app.config['EDP_MDP_DETAILS'] = []
+    app.config['EDP_MDP_DETAILS'].append(entry)
+    save_edp_mdp_details()
+    return redirect(url_for('dashboard'))
+
+@app.route('/submit_invited_speaker_details', methods=['POST'])
+def submit_invited_speaker_details():
+    if session.get('role') != 'faculty':
+        return redirect(url_for('login'))
+    faculty_member = request.form.get('faculty_member')
+    invited_as = request.form.get('invited_as')
+    inviting_body = request.form.get('inviting_body')
+    invitation_date = request.form.get('invitation_date')
+    event_details = request.form.get('event_details')
+    document_link = request.form.get('document_link')
+    entry = {
+        'faculty_member': faculty_member,
+        'invited_as': invited_as,
+        'inviting_body': inviting_body,
+        'invitation_date': invitation_date,
+        'event_details': event_details,
+        'document_link': document_link,
+        'submitted_at': datetime.now().isoformat()
+    }
+    if not isinstance(app.config.get('INVITED_SPEAKER_DETAILS'), list):
+        app.config['INVITED_SPEAKER_DETAILS'] = []
+    app.config['INVITED_SPEAKER_DETAILS'].append(entry)
+    save_invited_speaker_details()
+    return redirect(url_for('dashboard'))
+
+@app.route('/submit_awards_recognition', methods=['POST'])
+def submit_awards_recognition():
+    if session.get('role') != 'faculty':
+        return redirect(url_for('login'))
+    faculty_member = request.form.get('faculty_member')
+    award_title = request.form.get('award_title')
+    award_month_year = request.form.get('award_month_year')
+    awarding_agency = request.form.get('awarding_agency')
+    award_level = request.form.get('award_level')
+    document_link = request.form.get('document_link')
+    entry = {
+        'faculty_member': faculty_member,
+        'award_title': award_title,
+        'award_month_year': award_month_year,
+        'awarding_agency': awarding_agency,
+        'award_level': award_level,
+        'document_link': document_link,
+        'submitted_at': datetime.now().isoformat()
+    }
+    if not isinstance(app.config.get('AWARDS_RECOGNITION'), list):
+        app.config['AWARDS_RECOGNITION'] = []
+    app.config['AWARDS_RECOGNITION'].append(entry)
+    save_awards_recognition()
+    return redirect(url_for('dashboard'))
+
+@app.route('/submit_student_awards_recognition', methods=['POST'])
+def submit_student_awards_recognition():
+    if session.get('role') != 'faculty':
+        return redirect(url_for('login'))
+    student_name = request.form.get('student_name')
+    programme = request.form.get('programme')
+    level = request.form.get('level')
+    category = request.form.get('category')
+    award_level = request.form.get('award_level')
+    award_title = request.form.get('award_title')
+    receipt_date = request.form.get('receipt_date')
+    recognizing_body = request.form.get('recognizing_body')
+    document_link = request.form.get('document_link')
+    entry = {
+        'student_name': student_name,
+        'programme': programme,
+        'level': level,
+        'category': category,
+        'award_level': award_level,
+        'award_title': award_title,
+        'receipt_date': receipt_date,
+        'recognizing_body': recognizing_body,
+        'document_link': document_link,
+        'submitted_at': datetime.now().isoformat()
+    }
+    if not isinstance(app.config.get('STUDENT_AWARDS_RECOGNITION'), list):
+        app.config['STUDENT_AWARDS_RECOGNITION'] = []
+    app.config['STUDENT_AWARDS_RECOGNITION'].append(entry)
+    save_student_awards_recognition()
     return redirect(url_for('dashboard'))
 
 if __name__ == "__main__":
